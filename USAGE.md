@@ -56,7 +56,7 @@ curl http://localhost:8000/api/papers
 curl http://localhost:8000/api/papers?date=2025-12-01
 ```
 
-Returns a JSON object with all papers, their GPT-4o summaries, authors, upvotes, and arXiv links. Also saves `.md` and `.html` files to the `output/` directory.
+Returns a JSON object with all papers, their GPT-4o summaries (based on full paper PDFs downloaded from arXiv), authors, upvotes, and arXiv links. Also saves `.md` and `.html` files to the `output/` directory.
 
 **Response fields:**
 
@@ -75,7 +75,7 @@ Returns a JSON object with all papers, their GPT-4o summaries, authors, upvotes,
 | `title` | Paper title |
 | `authors` | List of author names |
 | `abstract` | Original abstract from arXiv |
-| `summary` | GPT-4o generated 2-3 sentence summary |
+| `summary` | GPT-4o generated 1-2 paragraph summary (based on full paper PDF) |
 | `upvotes` | HuggingFace community upvotes |
 | `arxiv_url` | Direct link to arXiv page |
 

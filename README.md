@@ -1,6 +1,6 @@
 # HF Daily Papers
 
-A FastAPI service that fetches daily ML/AI papers from [HuggingFace](https://huggingface.co/papers), summarizes each with GPT-4o, and serves the result as a daily newspaper in JSON, Markdown, and HTML.
+A FastAPI service that fetches daily ML/AI papers from [HuggingFace](https://huggingface.co/papers), downloads each paper's full PDF from arXiv, summarizes it with GPT-4o, and serves the result as a daily newspaper in JSON, Markdown, and HTML.
 
 ## Quick Start
 
@@ -44,7 +44,7 @@ Set these in `.env`:
 |----------|---------|-------------|
 | `OPENAI_API_KEY` | *(required)* | Your OpenAI API key |
 | `OPENAI_MODEL` | `gpt-4o` | Model for summarization |
-| `MAX_CONCURRENT_SUMMARIES` | `5` | Max parallel GPT calls |
+| `MAX_CONCURRENT_SUMMARIES` | `5` | Max parallel GPT/arXiv calls |
 | `OUTPUT_DIR` | `output` | Directory for saved reports |
 
 ## Project Structure
@@ -52,7 +52,8 @@ Set these in `.env`:
 ```
 ├── main.py              # FastAPI app + endpoints
 ├── fetcher.py           # HuggingFace paper fetching
-├── summarizer.py        # GPT-4o summarization
+├── pdf_extractor.py     # arXiv PDF download + text extraction
+├── summarizer.py        # GPT-4o summarization (full paper text)
 ├── formatter.py         # JSON/Markdown/HTML generation
 ├── schemas.py           # Pydantic models
 ├── config.py            # Settings from env vars
