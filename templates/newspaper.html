@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Papers - {{ newspaper.date }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #f5f0eb;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header {
+            text-align: center;
+            border-bottom: 3px double #2c2c2c;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+        header .meta {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        .paper-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .paper-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        .paper-card h2 a {
+            color: #1a5276;
+            text-decoration: none;
+        }
+        .paper-card h2 a:hover { text-decoration: underline; }
+        .paper-meta {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .upvotes {
+            display: inline-block;
+            background: #e8f4f8;
+            color: #1a5276;
+            padding: 0.1rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .summary {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .number {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+            color: #999;
+            margin-right: 0.3rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ccc;
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Papers</h1>
+            <p class="meta">{{ newspaper.date }} &middot; {{ newspaper.paper_count }} papers &middot; Generated {{ newspaper.generated_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+        </header>
+        {% for paper in newspaper.papers %}
+        <div class="paper-card">
+            <h2>
+                <span class="number">{{ loop.index }}.</span>
+                <a href="{{ paper.arxiv_url }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+            </h2>
+            <p class="paper-meta">
+                {{ paper.authors[:5] | join(', ') }}{% if paper.authors | length > 5 %} et al.{% endif %}
+                &nbsp;&middot;&nbsp;
+                <span class="upvotes">&#9650; {{ paper.upvotes }}</span>
+            </p>
+            <p class="summary">{{ paper.summary }}</p>
+        </div>
+        {% endfor %}
+        <footer>
+            Powered by HuggingFace Daily Papers &amp; GPT-4o
+        </footer>
+    </div>
+</body>
+</html>
